@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <title>Move Club — Member sign in</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="page">
+    <section class="visual" aria-label="Move Club introduction">
+      <a class="brand" href="#" aria-label="Move Club home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        MOVE CLUB
+      </a>
+      <div class="visual-copy">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Make room<br>to <span>move.</span></h1>
+        <p>Sign in, choose how you want to train, and follow a plan that fits your day.</p>
+      </div>
+      <div class="visual-note"><span class="note-dot" aria-hidden="true"></span> Your space to feel good</div>
+    </section>
+
+    <section class="form-side" aria-labelledby="form-title">
+      <div class="form-wrap">
+        <a class="brand mobile-brand" href="#" aria-label="Move Club home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          MOVE CLUB
+        </a>
+        <div id="login-step">
+          <p class="form-kicker">Member sign in</p>
+          <h2 id="form-title">Welcome<br>back.</h2>
+          <p class="intro" id="form-intro">Sign in to choose your workout, or create an account to get started.</p>
+
+          <form id="login-form">
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" maxlength="128" required>
+            </div>
+            <button class="submit" type="submit">
+              <span id="submit-label">Sign in</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <p class="demo-note"><span id="mode-prompt">New to Move Club?</span> <button class="mode-toggle" id="mode-toggle" type="button">Create an account</button></p>
+          <p class="auth-message" id="auth-message" role="alert" aria-live="polite" hidden></p>
+        </div>
+
+        <section id="workout-choice" aria-labelledby="choice-title" hidden>
+          <p class="form-kicker">Choose your training</p>
+          <h2 id="choice-title">Where will<br>you train?</h2>
+          <p class="intro">Select a workout plan to continue.</p>
+          <p class="signed-in-as" id="signed-in-as"></p>
+          <div class="choice-list">
+            <a class="choice-card" id="gym-choice" href="GYM%20workout.html">
+              <span class="choice-icon" aria-hidden="true">🏋</span>
+              <span class="choice-copy"><strong>GYM WORKOUT</strong><small>Train with gym equipment</small></span>
+              <span class="choice-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="choice-card" href="home%20workout.html">
+              <span class="choice-icon" aria-hidden="true">⌂</span>
+              <span class="choice-copy"><strong>HOME WORKOUT</strong><small>Train at home with simple equipment</small></span>
+              <span class="choice-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <button class="mode-toggle logout-button" id="logout-button" type="button">Sign out</button>
+          <p class="auth-message" id="choice-message" role="alert" aria-live="polite" hidden></p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

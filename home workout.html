@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="A home workout page with bodyweight and household-equipment exercise guidance.">
+  <title>Move Club — Home workout plan</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <div class="page-layout">
+    <div class="content-column">
+      <header class="shell topbar">
+        <a class="brand" href="index.html">MOVE CLUB</a>
+        <a class="back-link" href="index.html">← Sign in / choose a plan</a>
+      </header>
+
+      <main class="shell">
+        <section class="hero" aria-labelledby="page-title">
+          <p class="eyebrow">No gym required</p>
+          <h1 id="page-title">Train at home.<br><span>Build your strength.</span></h1>
+          <p>Use a securely packed backpack or light water bottles only when the exercise calls for added resistance.</p>
+        </section>
+
+        <section class="muscle-picker" aria-labelledby="muscle-title">
+          <p class="eyebrow">Start your workout</p>
+          <h2 id="muscle-title">Which muscle do you want to train?</h2>
+          <div class="muscle-options" role="group" aria-label="Choose a muscle group">
+            <button type="button" data-muscle="chest">Chest</button>
+            <button type="button" data-muscle="triceps">Triceps</button>
+            <button type="button" data-muscle="biceps">Biceps</button>
+            <button type="button" data-muscle="back">Back</button>
+            <button type="button" data-muscle="legs">Legs</button>
+            <button type="button" data-muscle="forearms">Forearms</button>
+            <button type="button" data-muscle="abs">ABS</button>
+          </div>
+        </section>
+
+        <section id="home-plan" aria-label="Selected home workout" hidden>
+          <article class="day-card">
+            <header class="day-head">
+              <span class="day-number" aria-hidden="true">01</span>
+              <div>
+                <h2 id="selected-muscle-title"></h2>
+                <p id="selected-muscle-copy"></p>
+              </div>
+            </header>
+            <div class="exercise-list" id="exercise-list"></div>
+          </article>
+        </section>
+
+        <p class="note"><strong>Training tips:</strong> Warm up for 5–10 minutes, rest 60–90 seconds between sets, and choose a variation that lets you keep good form. Stop if you feel sharp pain.</p>
+      </main>
+
+      <footer><div class="shell">Move Club · Home workout plan · <a href="index.html">Choose a different plan</a></div></footer>
+    </div>
+  </div>
+  <script src="home.js"></script>
+</body>
+</html>
