@@ -139,10 +139,10 @@ function showMuscle(muscle) {
         <div class="exercise-name">${name}</div>
         <div class="exercise-target">${target}</div>
         <a class="exercise-demo"
-           href="https://www.youtube.com/embed/${exerciseVideos[name]}"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Play the ${name} video">Watch exercise video ↗</a>
+           href="#video-player-dialog"
+           data-video-id="${exerciseVideos[name]}"
+           data-video-title="${name}"
+           aria-label="Play the ${name} real exercise video">Watch exercise video ↗</a>
       </div>
       <div class="exercise-value"><span>Sets</span>${sets}</div>
       <div class="exercise-value"><span>Reps</span>${reps}</div>
@@ -155,4 +155,27 @@ function showMuscle(muscle) {
 
 buttons.forEach((button) => {
   button.addEventListener("click", () => showMuscle(button.dataset.muscle));
+});
+
+const videoDialog = document.getElementById("video-player-dialog");
+const videoFrame = document.getElementById("video-player-frame");
+const videoTitle = document.getElementById("video-player-title");
+const videoClose = document.getElementById("video-player-close");
+
+function openLinkedVideo(event) {
+  const link = event.target.closest(".exercise-demo, .warmup-video");
+  if (!link) return;
+
+  event.preventDefault();
+  videoTitle.textContent = link.dataset.videoTitle;
+  videoFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.videoId)}?autoplay=1&rel=0`;
+  videoDialog.showModal();
+}
+
+exerciseList.addEventListener("click", openLinkedVideo);
+document.querySelector(".home-video-list").addEventListener("click", openLinkedVideo);
+
+videoClose.addEventListener("click", () => videoDialog.close());
+videoDialog.addEventListener("close", () => {
+  videoFrame.src = "";
 });

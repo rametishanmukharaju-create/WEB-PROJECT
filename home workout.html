@@ -23,6 +23,14 @@
           <p>Use a securely packed backpack or light water bottles only when the exercise calls for added resistance.</p>
         </section>
 
+        <section class="home-video-panel" aria-labelledby="warmup-title">
+          <h2 id="warmup-title">Warm-up videos</h2>
+          <div class="home-video-list">
+            <a class="warmup-video" href="#video-player-dialog" data-video-id="9eydA0oKJa0" data-video-title="5-minute full-body warm-up">▶ 5-minute full-body warm-up · male trainer</a>
+            <a class="warmup-video" href="#video-player-dialog" data-video-id="cmple9fw65w" data-video-title="5-minute home or gym warm-up">▶ 5-minute home or gym warm-up · male trainer</a>
+          </div>
+        </section>
+
         <section class="muscle-picker" aria-labelledby="muscle-title">
           <p class="eyebrow">Start your workout</p>
           <h2 id="muscle-title">Which muscle do you want to train?</h2>
@@ -56,6 +64,13 @@
       <footer><div class="shell">Move Club · Home workout plan · <a href="index.html">Choose a different plan</a></div></footer>
     </div>
   </div>
+      <dialog class="video-player-dialog" id="video-player-dialog" aria-labelledby="video-player-title">
+        <div class="video-player-header">
+          <h2 id="video-player-title"></h2>
+          <button id="video-player-close" type="button" aria-label="Close video">Close</button>
+        </div>
+        <iframe id="video-player-frame" title="Exercise video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </dialog>
   <script src="home.js"></script>
 </body>
 </html>

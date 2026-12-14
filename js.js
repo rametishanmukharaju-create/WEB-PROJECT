@@ -50,7 +50,17 @@
     const videoDialog = document.querySelector("#video-player-dialog");
     const videoFrame = document.querySelector("#video-player-frame");
     const videoTitle = document.querySelector("#video-player-title");
-    const videoLinks = Array.from(document.querySelectorAll(".video-options a"));
+    const videoLinks = Array.from(document.querySelectorAll(".video-options:not(.warmup-options) a"));
+    const libraryToggle = document.querySelector(".library-toggle");
+
+    if (libraryToggle) {
+      const libraryGroups = document.getElementById(libraryToggle.getAttribute("aria-controls"));
+      libraryToggle.addEventListener("click", () => {
+        const expanded = libraryToggle.getAttribute("aria-expanded") === "true";
+        libraryToggle.setAttribute("aria-expanded", String(!expanded));
+        libraryGroups.hidden = expanded;
+      });
+    }
 
     function normalizeVideoTitle(title) {
       return title.toLowerCase().replace(/^▶\s*/, "").replace(/[·–-]/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -63,7 +73,7 @@
         link.dataset.videoId = videoId;
         link.dataset.videoTitle = normalizeVideoTitle(link.textContent);
       }
-      link.textContent = `▶ 3D VIDEO ${index % 2 + 1} · ${link.textContent.replace(/^▶\s*/, "")}`;
+      link.textContent = `▶ EXERCISE VIDEO · ${link.textContent.replace(/^▶\s*/, "")}`;
       link.href = "#video-player-dialog";
       link.removeAttribute("target");
       link.removeAttribute("rel");
@@ -102,7 +112,7 @@
         videoLink.dataset.videoTitle = exerciseName;
       }
       videoLink.setAttribute("aria-label", `Play a video demonstration for ${exerciseName}`);
-      videoLink.textContent = "▶ 3D ANIMATED DEMO";
+      videoLink.textContent = "▶ EXERCISE VIDEO";
       target.insertAdjacentElement("afterend", videoLink);
     });
 
@@ -126,41 +136,43 @@
     });
 
     const dayNav = document.querySelector(".week-nav");
-    const dayLinks = dayNav.querySelectorAll("a");
-    const planSection = document.querySelector("#plan-section");
-    const dayCards = document.querySelectorAll(".day-card");
-    const dayIds = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+    if (dayNav) {
+      const dayLinks = dayNav.querySelectorAll("a");
+      const planSection = document.querySelector("#plan-section");
+      const dayCards = document.querySelectorAll(".day-card");
+      const dayIds = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
-    function showDay(dayId) {
-      if (!dayIds.includes(dayId)) return;
-      const selectedCard = document.getElementById(dayId);
-      if (!selectedCard) return;
+      function showDay(dayId) {
+        if (!dayIds.includes(dayId)) return;
+        const selectedCard = document.getElementById(dayId);
+        if (!selectedCard) return;
 
-      planSection.hidden = false;
-      dayCards.forEach((card) => {
-        card.hidden = card !== selectedCard;
-      });
+        planSection.hidden = false;
+        dayCards.forEach((card) => {
+          card.hidden = card !== selectedCard;
+        });
 
-      dayLinks.forEach((link) => {
-        if (link.getAttribute("href") === `#${dayId}`) {
-          link.setAttribute("aria-current", "page");
-        } else {
-          link.removeAttribute("aria-current");
+        dayLinks.forEach((link) => {
+          if (link.getAttribute("href") === `#${dayId}`) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      dayNav.addEventListener("click", (event) => {
+        const link = event.target.closest("a[href^='#']");
+        if (link && dayNav.contains(link)) {
+          showDay(link.getAttribute("href").slice(1));
         }
       });
+
+      window.addEventListener("hashchange", () => {
+        const hash = window.location.hash.slice(1);
+        if (dayIds.includes(hash)) showDay(hash);
+      });
+
+      const initialDay = window.location.hash.slice(1);
+      showDay(dayIds.includes(initialDay) ? initialDay : "monday");
     }
-
-    dayNav.addEventListener("click", (event) => {
-      const link = event.target.closest("a[href^='#']");
-      if (link && dayNav.contains(link)) {
-        showDay(link.getAttribute("href").slice(1));
-      }
-    });
-
-    window.addEventListener("hashchange", () => {
-      const hash = window.location.hash.slice(1);
-      if (dayIds.includes(hash)) showDay(hash);
-    });
-
-    const initialDay = window.location.hash.slice(1);
-    showDay(dayIds.includes(initialDay) ? initialDay : "monday");
